@@ -10,7 +10,7 @@
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/style.css">
-<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('rj-theme');if(t)r.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script>(function(){var r=document.documentElement;var t=null;try{t=new URLSearchParams(location.search).get('theme')}catch(e){}if(!t){try{t=localStorage.getItem('rj-theme')}catch(e){}}if(!t){try{t=sessionStorage.getItem('rj-theme')}catch(e){}}if(!t){var c=document.cookie.match(/(?:^|; )rj-theme=(light|dark)/);if(c)t=c[1]}if(t==='light'||t==='dark')r.setAttribute('data-theme',t);})();</script>
 <script src="../js/main.js" defer></script>
 </head>
 <body>

@@ -14,11 +14,34 @@
     themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
   }
   setThemeLabel();
+
+  // Remember the choice in every way the browser allows. Some embedded previews
+  // block storage between pages; then the choice travels in the link (?theme=light).
+  function saveTheme(t) {
+    var kept = false;
+    try { localStorage.setItem('rj-theme', t); kept = localStorage.getItem('rj-theme') === t; } catch (e) {}
+    try { sessionStorage.setItem('rj-theme', t); } catch (e) {}
+    try { document.cookie = 'rj-theme=' + t + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
+    return kept;
+  }
+  function carryThemeInLinks(t) {
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href');
+      if (!href || /^(https?:|mailto:|#)/.test(href)) continue;
+      var parts = href.split('#'), path = parts[0].replace(/([?&])theme=(light|dark)&?/, '$1').replace(/[?&]$/, '');
+      links[i].setAttribute('href', path + (path.indexOf('?') < 0 ? '?' : '&') + 'theme=' + t + (parts[1] ? '#' + parts[1] : ''));
+    }
+  }
+  var urlTheme = null;
+  try { urlTheme = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+  if (urlTheme === 'light' || urlTheme === 'dark') { if (!saveTheme(urlTheme)) carryThemeInLinks(urlTheme); }
+
   if (themeBtn) {
     themeBtn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
-      try { localStorage.setItem('rj-theme', next); } catch (e) {}
+      if (!saveTheme(next) || urlTheme) carryThemeInLinks(next);
       setThemeLabel();
     });
   }
