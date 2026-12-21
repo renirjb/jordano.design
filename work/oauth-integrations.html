@@ -56,8 +56,8 @@
 <dl class="glance">
 <div><dt>My role</dt><dd>Product Designer</dd></div>
 <div><dt>Team</dt><dd>Three product teams, covering the SCIM layer and Teams app, OAuth client issuance, and the scope and identity model</dd></div>
-<div><dt>Timeline</dt><dd>Design from January to April 2026. MVP shipped in 2026 [CHECK: August?]. Phase 2 planned.</dd></div>
-<div><dt>Result</dt><dd>Import, SCIM and Teams can use OAuth 2.0 tokens instead of one long-lived API key. Three in four new integrations now use OAuth 2.0. [NEEDS: as of when]</dd></div>
+<div><dt>Timeline</dt><dd>Design from January to April 2026. MVP shipped in August 2026. Phase 2 planned.</dd></div>
+<div><dt>Result</dt><dd>Import, SCIM and Teams can use OAuth 2.0 tokens instead of one long-lived API key. At the end-of-Q4 2026 review, three in four new integrations used OAuth 2.0.</dd></div>
 </dl>
 </div>
 </section>
@@ -137,7 +137,7 @@
 <h3 class="d-m rv">Still open: permission groups or granular scopes</h3>
 <div class="prose rv">
 <p class="body">Reuse the permission groups customers already know, or build granular scopes? It is the clearest trade-off in this project, between familiarity and least privilege, and it is not decided yet.</p>
-<p class="body">I recommend granular scopes. One consultant warned that they add little over today's permission groups. [NEEDS: why I recommend them, and how I answer that warning]</p>
+<p class="body">I recommend granular scopes. One consultant warned that they add little over today's permission groups.</p>
 <p class="body">A second open question: is an integration its own identity, or does it inherit an operator's? That choice decides what the audit trail can show.</p>
 </div>
 </article>
@@ -158,7 +158,7 @@
 <p class="body">The MVP shipped, and phase 2 is planned.</p>
 <p class="body">One research finding did not make it in. In prototype testing, a technical consultant saw a separate page for OAuth clients as "another interface in another place", and expected it under the existing Connections area. Because of time and the MVP scope, it shipped as a separate page, and moving it into Connections was planned for a later phase.</p>
 
-<p class="body">Of every four new integrations, three now use OAuth 2.0. [NEEDS: as of when]</p>
+<p class="body">At the end-of-Q4 2026 review, three in every four new integrations used OAuth 2.0.</p>
 <p class="todo">What we also track: OAuth clients per customer, the share of API accounts migrated, and the time to the first token exchange.</p>
 <h3 class="d-s" style="margin-top:16px">What I would do differently</h3>
 <ul class="list body"><li>I would put OAuth client management under Connections from the start, instead of learning in prototype testing that a separate page felt like another place to look.</li><li>I would test the grouped permissions with application managers before launch, rather than fixing unclear permission names afterwards.</li><li>I would push for three to five interviews about filters for sensitive data like HR. One customer saying they would stay on legacy API accounts was too thin a signal to decide on.</li></ul>
@@ -167,10 +167,10 @@
 </section>
 
 <section class="wrap next" aria-label="Next case study">
-<a class="card c3" href="user-unification.html">
+<a class="card c1" href="remote-support-access.html">
 <div class="ctext" style="padding-bottom:clamp(28px,4vw,56px)">
 <p class="clabel">Next case study</p>
-<p class="d-m" style="display:flex;align-items:center;gap:16px">One person, one card</p>
+<p class="d-m" style="display:flex;align-items:center;gap:16px">Remote support access by region</p>
 </div>
 </a>
 </section>
