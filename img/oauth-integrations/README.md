@@ -12,3 +12,5 @@ Pictures for the OAuth 2.0 case study. All are real UI from the working product.
 | final-create-client-permissions.webp | Create integration client: grouped permissions with selected counts | 2400 px |
 | final-client-created.webp | Client created: client ID and a one-time secret | 1600 px |
 | final-client-actions.webp | Client list with edit and delete actions | 1600 px |
+| walkthrough.mp4 | 42-second walkthrough: open Connected applications, create a client with grouped permissions, copy the secret, delete a client. No sound, names and status bar blurred | 1600 px |
+| walkthrough-poster.webp | Still from the walkthrough, shown before it plays | 1600 px |
