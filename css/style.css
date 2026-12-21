@@ -219,3 +219,6 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 }
 /* A single figure stays a comfortable size instead of filling the whole width */
 .figs > .fig:only-child{max-width:720px}
+/* Real screenshots and video inside case studies */
+.fig img,.fig video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--s2)}
+.hero-fig{max-width:none}
