@@ -51,13 +51,13 @@
 <div class="two">
 <div class="stack" style="--gap:16px">
 <p class="body">Every integration connected to TOPdesk with one generic API key that gave it the same flat rights. Partners could not limit an integration to what it needed, and for a growing share of customers that failed their security requirements.</p>
-<p class="body muted">[NEEDS: what I did myself. The PRD lists me as PM: was I PM, designer or both, and what did I design?]</p>
+<p class="body muted">I designed the screen for creating an OAuth client and the permission model behind it: how permissions are chosen and shown. I also ran the research and synthesis.</p>
 </div>
 <dl class="glance">
-<div><dt>My role</dt><dd>[NEEDS: PM, designer or both]</dd></div>
+<div><dt>My role</dt><dd>Product Designer</dd></div>
 <div><dt>Team</dt><dd>Three product teams, covering the SCIM layer and Teams app, OAuth client issuance, and the scope and identity model</dd></div>
-<div><dt>Timeline</dt><dd>MVP shipped in 2026. Phase 2 planned. [NEEDS: dates]</dd></div>
-<div><dt>Result</dt><dd>Import, SCIM and Teams can use OAuth 2.0 tokens instead of one long-lived API key. [NEEDS: adoption]</dd></div>
+<div><dt>Timeline</dt><dd>Design from January to April 2026. MVP shipped in 2026 [CHECK: August?]. Phase 2 planned.</dd></div>
+<div><dt>Result</dt><dd>Import, SCIM and Teams can use OAuth 2.0 tokens instead of one long-lived API key. [NEEDS: OK to publish the adoption number, and as of when]</dd></div>
 </dl>
 </div>
 </section>
@@ -77,8 +77,8 @@
 <h2 id="ch1-h" class="d-l rv">The old way: one key, the same rights for everything</h2>
 <div class="prose rv">
 <p class="body">One generic API key gave every integration the same flat rights. A partner could not scope an integration to only what it needed.</p>
-<p class="body">For a growing share of customers, OAuth 2.0 was a hard security requirement, driven by rules like NIS2 and the Dutch BIO, and by their own security officers. Many customers also narrowed API access with database filters, which OAuth clients could not do yet. [CHECK: can I share how many?]</p>
-<p class="todo">How we knew: research from 2024 to 2026 with partner and consultant interviews and desk research, a 2026 integration survey, and an analysis of filter usage.</p>
+<p class="body">For a growing share of customers, OAuth 2.0 was a hard security requirement, driven by rules like NIS2 and the Dutch BIO, and by their own security officers. About one in five customers with API accounts narrowed access with database filters, which OAuth clients could not do yet.</p>
+<p class="body">How we knew: I ran and synthesised the research. That meant partner and consultant interviews and desk research from 2024 to 2026, a 2026 integration survey, and an analysis of filter usage.</p>
 </div>
 </div>
 </section>
@@ -90,11 +90,11 @@
 <div class="two rv">
 <div class="prose">
 <p class="body">Let integrations connect with short-lived, scoped tokens, and give customers a way to move off API accounts.</p>
-<div class="stack" style="--gap:8px"><h3 class="d-s">Constraints</h3><ul class="list body"><li>Customers migrate from API accounts at their own pace</li><li>Dependencies on three other teams</li><li>No adoption baseline to measure against</li><li>[NEEDS: timeline]</li></ul></div>
+<div class="stack" style="--gap:8px"><h3 class="d-s">Constraints</h3><ul class="list body"><li>Customers migrate from API accounts at their own pace</li><li>Dependencies on three other teams</li><li>No adoption baseline to measure against</li><li>My design work ran from January to April 2026</li></ul></div>
 </div>
 <dl class="glance" style="grid-template-columns:1fr;align-content:start">
 <div><dt>Team</dt><dd>Three product teams, covering the SCIM layer and Teams app, OAuth client issuance, and the scope and identity model</dd></div>
-<div><dt>My role</dt><dd>[NEEDS: what I did myself]</dd></div>
+<div><dt>My role</dt><dd>I designed the screen for creating an OAuth client and the permission model behind it: how permissions are chosen and shown. I also ran the research and synthesis.</dd></div>
 </dl>
 </div>
 </div>
@@ -105,38 +105,47 @@
 <div class="stack" style="--gap:28px"><p class="num rv">03 · The work</p>
 <h2 id="ch3-h" class="d-l rv">The work: ship the core, then grow by volume</h2></div>
 <article class="dec">
+<h3 class="d-m rv">Permissions people can read</h3>
+<div class="prose rv">
+<p class="body">After launch, feedback showed that permission names did not say what access they grant. People had to guess what they were giving an integration.</p>
+<p class="body">I grouped the permissions in the create and edit screen. Each group shows how many permissions are selected, and anything that fits no group lands in a fallback group. The interviews pointed the same way: a flat list was too coarse to keep supplier and MSP data apart.</p>
+</div>
+<div class="figs rv"><figure class="fig"><p class="vlabel">Before</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: flat permission list, from Figma]</div><figcaption>A flat list of permission names.</figcaption></figure><figure class="fig"><p class="vlabel">After</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: grouped permissions, from Figma]</div><figcaption>Grouped, with a count of what is selected.</figcaption></figure></div>
+</article>
+<article class="dec">
+<h3 class="d-m rv">Launch without filters</h3>
+<div class="prose rv">
+<p class="body">Filters were the obvious gap: OAuth clients could not narrow access the way API accounts could. But the research showed that several customers were waiting for OAuth for compliance reasons, not for missing features. And about four in five customers with API accounts used no filters at all.</p>
+<p class="body">So I chose to launch without filter support. The risk I accepted: some customers keep their old API accounts for sensitive data, like HR.</p>
+</div>
+<div class="callout rv"><p class="body"><b>The trade-off:</b> ship OAuth to the customers who needed it for compliance now, and leave the filter cases on API accounts until a later phase.</p></div>
+</article>
+<article class="dec">
 <h3 class="d-m rv">Two flows first</h3>
 <div class="prose rv">
-<p class="body">We started with the two flows our first integrations needed: server to server for import and SCIM, and user to server for Teams.</p>
-<p class="body">[NEEDS: why these two, and my part in the decision]</p>
+<p class="body">We started with the two flows our first integrations needed: server to server for import and SCIM, and user to server for Teams. I designed the screen for creating a server-to-server client. Another team designed the Teams setup.</p>
 </div>
-
-<div class="figs rv"><figure class="fig"><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: screen or flow]</div><figcaption>Server to server: import and SCIM.</figcaption></figure><figure class="fig"><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: screen or flow]</div><figcaption>User to server: Teams.</figcaption></figure></div>
+<div class="figs rv"><figure class="fig"><p class="vlabel">Final</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: client creation screen, 1600 px+]</div><figcaption>Creating an OAuth client for import or SCIM.</figcaption></figure></div>
 </article>
 <article class="dec">
 <h3 class="d-m rv">Next by volume, and by risk</h3>
 <div class="prose rv">
-<p class="body">For phase 2 we ranked integration categories by how often they came up. Identity and access came first, then asset management, which is read-only and lower risk, then DevOps ticket sync.</p>
+<p class="body">For phase 2 we ranked integration categories by how often they came up. Identity and access came first, with about a third of mentions. Asset management followed with about a fifth, and it is read-only, so lower risk. DevOps ticket sync came after that.</p>
 </div>
-
-
 </article>
 <article class="dec">
 <h3 class="d-m rv">Still open: permission groups or granular scopes</h3>
 <div class="prose rv">
-<p class="body">Reuse the permission groups customers already know, or build granular scopes? This was not decided yet, and it is the clearest trade-off between familiarity and least privilege.</p>
+<p class="body">Reuse the permission groups customers already know, or build granular scopes? It is the clearest trade-off in this project, between familiarity and least privilege, and it is not decided yet.</p>
+<p class="body">I recommend granular scopes. One consultant warned that they add little over today's permission groups. [NEEDS: why I recommend them, and how I answer that warning]</p>
 <p class="body">A second open question: is an integration its own identity, or does it inherit an operator's? That choice decides what the audit trail can show.</p>
 </div>
-
-
 </article>
 <article class="dec">
 <h3 class="d-m rv">Left out on purpose</h3>
 <div class="prose rv">
 <p class="body">We deferred delegated access for AI agents, filter support, and the HR and BI categories, to ship the core first.</p>
 </div>
-
-
 </article>
 </div>
 </section>
@@ -144,13 +153,14 @@
 <section id="ch4" class="chap" aria-labelledby="ch4-h">
 <div class="wrap sec stack" style="--gap:28px">
 <p class="num rv">04 · Looking back</p>
-<h2 id="ch4-h" class="d-l rv">Looking back: the MVP shipped, adoption still to measure</h2>
+<h2 id="ch4-h" class="d-l rv">Looking back: the MVP shipped, and what I would change</h2>
 <div class="prose rv">
-<p class="body">The MVP shipped, and phase 2 is planned. Where customers manage their OAuth clients in the interface is still an open question.</p>
+<p class="body">The MVP shipped, and phase 2 is planned.</p>
+<p class="body">One research finding did not make it in. In prototype testing, a technical consultant saw a separate page for OAuth clients as "another interface in another place", and expected it under the existing Connections area. Because of time and the MVP scope, it shipped as a separate page, and moving it into Connections was planned for a later phase.</p>
 
-<p class="todo">[NEEDS: adoption numbers.] What we would measure: OAuth clients per customer, the share of API accounts migrated, and the time to the first token exchange.</p>
+<p class="todo">[NEEDS: OK to publish the adoption number, and as of when.] What we also track: OAuth clients per customer, the share of API accounts migrated, and the time to the first token exchange.</p>
 <h3 class="d-s" style="margin-top:16px">What I would do differently</h3>
-<p class="body">[NEEDS: reflection]</p>
+<ul class="list body"><li>I would put OAuth client management under Connections from the start, instead of learning in prototype testing that a separate page felt like another place to look.</li><li>I would test the grouped permissions with application managers before launch, rather than fixing unclear permission names afterwards.</li><li>I would push for three to five interviews about filters for sensitive data like HR. One customer saying they would stay on legacy API accounts was too thin a signal to decide on.</li></ul>
 </div>
 </div>
 </section>
