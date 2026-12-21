@@ -222,3 +222,15 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 /* Real screenshots and video inside case studies */
 .fig img,.fig video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--s2)}
 .hero-fig{max-width:none}
+/* Click to enlarge: screenshots in case studies */
+.fig img.zoomable{cursor:zoom-in;transition:transform 300ms var(--ease-standard),box-shadow 300ms var(--ease-standard)}
+.fig img.zoomable:hover,.fig img.zoomable:focus-visible{transform:scale(1.03);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.lightbox{padding:0;border:0;background:transparent;color:#fff;max-width:96vw;max-height:94vh;overflow:visible}
+.lightbox::backdrop{background:rgba(0,0,0,.86)}
+.lightbox[open]{animation:lb-in 300ms var(--ease-decelerate) both}
+.lightbox figure{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lightbox img{width:auto;height:auto;max-width:96vw;max-height:84vh;border-radius:14px;cursor:zoom-out}
+.lightbox figcaption{font-size:16px;line-height:1.35;font-weight:600;text-align:center;max-width:42em}
+.lightbox .lb-close{position:fixed;top:16px;right:16px;background:rgba(0,0,0,.55);color:#fff}
+.lightbox .lb-close:hover{background:rgba(255,255,255,.18)}
+@keyframes lb-in{from{opacity:0;transform:scale(.94)}}

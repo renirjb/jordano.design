@@ -68,6 +68,38 @@
     });
   }
 
+  // Click to enlarge: every screenshot in a case study opens full size in a dialog.
+  var zoomImgs = document.querySelectorAll('.fig img');
+  if (zoomImgs.length && window.HTMLDialogElement) {
+    var lb = document.createElement('dialog');
+    lb.className = 'lightbox';
+    lb.setAttribute('aria-label', 'Enlarged image');
+    lb.innerHTML = '<button class="iconbtn lb-close" type="button" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><figure><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img');
+    var lbCap = lb.querySelector('figcaption');
+    lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbImg) lb.close(); });
+    function openImg(img) {
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      var cap = img.closest('figure') && img.closest('figure').querySelector('figcaption');
+      lbCap.textContent = cap ? cap.textContent : '';
+      lbCap.hidden = !cap;
+      lb.showModal();
+    }
+    zoomImgs.forEach(function (img) {
+      img.classList.add('zoomable');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge: ' + img.alt);
+      img.addEventListener('click', function () { openImg(img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openImg(img); }
+      });
+    });
+  }
+
   // Chapter navigation: mark the chapter being read.
   var links = Array.prototype.slice.call(document.querySelectorAll('.chnav a'));
   if (links.length && 'IntersectionObserver' in window) {
