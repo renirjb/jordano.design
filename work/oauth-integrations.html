@@ -39,12 +39,20 @@
 <p class="csum" style="font-size:clamp(18px,1.4vw,22px)">Customers can connect integrations with short-lived tokens instead of one long-lived API key, starting with import, SCIM and Teams.</p>
 </div>
 <div class="shots" aria-hidden="true">
-<div class="shot s3">[NEEDS: screen]</div>
-<div class="shot s2">[NEEDS: screen]</div>
-<div class="shot s1">[NEEDS: screen]</div>
+<div class="shot s3"><img src="../img/oauth-integrations/before-api-account.webp" alt="" width="1600" height="868"></div>
+<div class="shot s2"><img src="../img/oauth-integrations/final-client-list.webp" alt="" width="1600" height="869"></div>
+<div class="shot s1"><img src="../img/oauth-integrations/final-create-client-permissions.webp" alt="" width="2400" height="1303"></div>
 </div>
 </div>
 </div>
+</section>
+
+<section class="wrap" style="padding-top:clamp(48px,7vw,96px)" aria-label="The final design">
+<figure class="fig hero-fig">
+<p class="vlabel">Real UI · names blurred</p>
+<video controls muted playsinline preload="none" poster="../img/oauth-integrations/walkthrough-poster.webp" width="1600" height="866" aria-describedby="walk-cap"><source src="../img/oauth-integrations/walkthrough.mp4" type="video/mp4"></video>
+<figcaption id="walk-cap">The shipped flow. Open Connected applications, create a client, pick its permissions by group, and copy the secret once.</figcaption>
+</figure>
 </section>
 
 <section class="wrap" style="padding-block:clamp(48px,7vw,96px)" aria-label="At a glance">
@@ -80,6 +88,11 @@
 <p class="body">For a growing share of customers, OAuth 2.0 was a hard security requirement, driven by rules like NIS2 and the Dutch BIO, and by their own security officers. About one in five customers with API accounts narrowed access with database filters, which OAuth clients could not do yet.</p>
 <p class="body">How we knew: I ran and synthesised the research. That meant partner and consultant interviews and desk research from 2024 to 2026, a 2026 integration survey, and an analysis of filter usage.</p>
 </div>
+<div class="figs rv">
+<figure class="fig"><p class="vlabel">Before · Real UI</p><img src="../img/oauth-integrations/before-api-account.webp" alt="An API account in TOPdesk. It is a full operator record, with name, contact and task fields, a login name and a list of application tokens." width="1600" height="868" loading="lazy"><figcaption>An integration was set up as an operator, with an operator's whole record.</figcaption></figure>
+<figure class="fig"><p class="vlabel">Before · Real UI</p><img src="../img/oauth-integrations/before-token-dialog.webp" alt="A dialog to create an application token, asking only for an application name and an expiry date." width="1600" height="868" loading="lazy"><figcaption>A token had a name and an expiry date. Its rights came from the account.</figcaption></figure>
+<figure class="fig"><p class="vlabel">Before · Real UI · token blurred</p><img src="../img/oauth-integrations/before-token-shown.webp" alt="A dialog showing the new application token once, with a warning to copy it now. The token is blurred." width="1600" height="868" loading="lazy"><figcaption>One long-lived key, shown once.</figcaption></figure>
+</div>
 </div>
 </section>
 
@@ -110,7 +123,7 @@
 <p class="body">After launch, feedback showed that permission names did not say what access they grant. People had to guess what they were giving an integration.</p>
 <p class="body">I grouped the permissions in the create and edit screen. Each group shows how many permissions are selected, and anything that fits no group lands in a fallback group. The interviews pointed the same way: a flat list was too coarse to keep supplier and MSP data apart.</p>
 </div>
-<div class="figs rv"><figure class="fig"><p class="vlabel">Before</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: flat permission list, from Figma]</div><figcaption>A flat list of permission names.</figcaption></figure><figure class="fig"><p class="vlabel">After</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: grouped permissions, from Figma]</div><figcaption>Grouped, with a count of what is selected.</figcaption></figure></div>
+<div class="figs rv"><figure class="fig"><p class="vlabel">Before</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: flat permission list, from Figma]</div><figcaption>A flat list of permission names.</figcaption></figure><figure class="fig"><p class="vlabel">After · Real UI</p><img src="../img/oauth-integrations/final-create-client-permissions.webp" alt="The Create new integration client dialog. Permissions are grouped into Tasks, Knowledge items, Reporting data, Assets and asset templates and more, each with a count such as 1/5 selected." width="2400" height="1303" loading="lazy"><figcaption>Grouped, with a count of what is selected.</figcaption></figure></div>
 </article>
 <article class="dec">
 <h3 class="d-m rv">Launch without filters</h3>
@@ -125,7 +138,7 @@
 <div class="prose rv">
 <p class="body">We started with the two flows our first integrations needed: server to server for import and SCIM, and user to server for Teams. I designed the screen for creating a server-to-server client. Another team designed the Teams setup.</p>
 </div>
-<div class="figs rv"><figure class="fig"><p class="vlabel">Final</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: client creation screen, 1600 px+]</div><figcaption>Creating an OAuth client for import or SCIM.</figcaption></figure></div>
+<div class="figs rv"><figure class="fig"><p class="vlabel">Final · Real UI</p><img src="../img/oauth-integrations/entry-connected-applications.webp" alt="The Supporting Files page in TOPdesk, with a Connected applications link under System integrations overview." width="1600" height="849" loading="lazy"><figcaption>The way in: Connected applications, under Supporting Files.</figcaption></figure><figure class="fig"><p class="vlabel">Final · Real UI · names blurred</p><img src="../img/oauth-integrations/final-client-created.webp" alt="A confirmation that the integration client was created, showing the client ID, a hidden client secret, the expiry date and a Copy secret button." width="1600" height="867" loading="lazy"><figcaption>The client ID and a secret you see once, as with any OAuth client.</figcaption></figure><figure class="fig"><p class="vlabel">Final · Real UI · names blurred</p><img src="../img/oauth-integrations/final-client-actions.webp" alt="The list of integration clients with name, creator, dates and status, a details panel with permissions, and an open menu with Edit and Delete." width="1600" height="867" loading="lazy"><figcaption>Every client in one list, with its permissions and an expiry date.</figcaption></figure></div>
 </article>
 <article class="dec">
 <h3 class="d-m rv">Next by volume, and by risk</h3>
