@@ -71,8 +71,8 @@
   var splash = document.querySelector('.splash');
   if (root.classList.contains('intro') && splash) {
     try { sessionStorage.setItem('rj-intro-seen', '1'); } catch (e) {}
-    setTimeout(function () { splash.classList.add('leave'); if (hero) hero.classList.add('go'); }, 1000);
-    setTimeout(function () { root.classList.remove('intro'); }, 1400);
+    setTimeout(function () { splash.classList.add('leave'); if (hero) hero.classList.add('go'); }, 3000);
+    setTimeout(function () { root.classList.remove('intro'); }, 3400);
   } else if (hero && !reduce) {
     hero.classList.add('go');
   }

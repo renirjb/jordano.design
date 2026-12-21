@@ -191,8 +191,8 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 .splash{display:none}
 .intro .splash{display:flex;position:fixed;inset:0;z-index:300;background:var(--bg);color:var(--fg);flex-direction:column;align-items:center;justify-content:center;gap:24px}
 .intro .splash.leave{animation:splash-out 400ms var(--ease-accelerate) both}
-.splash circle{stroke-dasharray:151;animation:draw 700ms var(--ease-decelerate) both}
-.splash .mtext{animation:fade 300ms 300ms var(--ease-decelerate) both}
+.splash circle{stroke-dasharray:151;animation:draw 1800ms var(--ease-decelerate) both}
+.splash .mtext{animation:fade 800ms 900ms var(--ease-decelerate) both}
 .sw{display:inline-block;animation:word-in 400ms var(--ease-decelerate) both}
 
 /* 9 Motion. Every element has its finished look without JavaScript; animations only describe how it arrives. */
