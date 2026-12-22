@@ -139,3 +139,14 @@
     document.querySelectorAll('.chap').forEach(function (s) { co.observe(s); });
   }
 })();
+
+// Visitor counts with GoatCounter: no cookies. Runs only on the live domain, so
+// the preview and local copies are never counted.
+(function () {
+  if (!/^(www\.)?jordano\.design$/.test(location.hostname)) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://nanjordano.goatcounter.com/count');
+  document.head.appendChild(s);
+})();
