@@ -14,7 +14,7 @@
 :root{
   --bg:#0f1114; --fg:#ecedf1; --muted:#a4a8b1;
   --s1:#16191e; --s2:#1d2127; --line:#2a2e35; --outline:#6e737d;
-  --hl:#ff7f7d;                       /* accent text: primary container in dark */
+  --hl:#88c2d2;                       /* accent: the blue behind the About portrait */
   --primary:#ad2f34; --secondary:#a200bb; --tertiary:#01613f;
   --ease-standard:cubic-bezier(.2,0,0,1);
   --ease-decelerate:cubic-bezier(.05,.7,.1,1);   /* Material 3 emphasized decelerate: entering */
@@ -25,7 +25,7 @@
 [data-theme="light"]{
   --bg:#f6f6f7; --fg:#121418; --muted:#50545c;
   --s1:#ececef; --s2:#e3e4e8; --line:#d3d5da; --outline:#7a7f88;
-  --hl:#ad2f34;
+  --hl:#1b697e;                       /* the same blue, darker, so it reads on light */
   color-scheme:light;
 }
 
