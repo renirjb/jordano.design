@@ -11,7 +11,6 @@ Plain HTML, CSS and a little JavaScript. No framework, no build step: open `inde
 | `work/oauth-integrations.html` | Case study 02, OAuth 2.0 for integrations. |
 | `work/_template.html` | A blank case study. Copy it to start a new one. |
 | `about.html` | About page. |
-| `ai.html` | How I work with AI. |
 | `css/style.css` | Every style on the site, in numbered sections: fonts, colours, layout, header, home, case study, footer, motion. |
 | `js/main.js` | Theme toggle, contact menu, intro, scroll reveal, chapter highlight. The site works without it. |
 | `fonts/` | Inter Tight, hosted with the site so no request goes to Google. Licence in `OFL.txt`. |
