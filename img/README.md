@@ -5,7 +5,6 @@ All images used on the site live here, one folder per page.
 - `home/`: images for the home page cards (1200 px wide).
 - `remote-support-access/`: case study 01.
 - `oauth-integrations/`: case study 02.
-- `user-unification/`: case study 03.
 - `renan-portrait.jpg` and `favicon.svg` stay at the top level.
 
 ## Format and size

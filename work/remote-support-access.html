@@ -121,7 +121,7 @@
 <div class="prose rv">
 <p class="body">We had three options for the default: off, open to every region, or limited to the customer's own region.</p>
 <p class="body">I ran seven research sessions across the Netherlands, Germany, the USA and Brazil. German customers were the most cautious about data protection, and they showed me how much a region chosen in advance mattered.</p>
-<p class="body">So we chose the customer's own region, a call I made with the product manager, security and engineering. Support keeps working, and the customer is compliant without doing anything. We later applied the same rule to new datacenters: a new European datacenter defaults to the European Union.</p>
+<p class="body">So we chose the customer's own region, a call I made with the product manager, security and engineering. Support keeps working, and customers are protected without doing anything. We later applied the same rule to new datacenters: a new European datacenter defaults to the European Union.</p>
 </div>
 
 <figure class="fig hero-fig rv"><p class="vlabel">Current implementation · Real UI</p><img src="../img/remote-support-access/current-implementation.webp" alt="The Remote access for TOPdesk Support/Consultancy settings in the product today. Allow access is on, no end date is set, and the region Europe is selected. A list shows the branches with access: Belgium, Denmark, Germany, Hungary, Norway, The Netherlands and the United Kingdom." width="2400" height="951" loading="lazy"><figcaption>In the product today: access is on, limited to Europe, and you can see which countries that includes.</figcaption></figure>
@@ -143,23 +143,6 @@
 </div>
 <figure class="fig hero-fig rv"><p class="vlabel">Working document · User story and scenarios</p><img src="../img/remote-support-access/test-scenarios.webp" alt="A user story card about selecting the countries Supporters can access from, followed by six scenario cards in Given, When, Then form. They cover showing all branches unchecked, remembering a selection before saving, forgetting it after saving another region, showing how many branches are selected, keeping Save inactive when nothing is selected, and not affecting the predefined regions." width="2400" height="1232" loading="lazy"><figcaption>Each card is one situation, written as Given, When, Then.</figcaption></figure>
 </article>
-<article class="dec">
-<h3 class="d-m rv">Reuse an existing permission, and accept a small risk</h3>
-<div class="prose rv">
-<p class="body">Who may change this setting? I weighed the login-setting permission, the functional-setting permission and a new permission type.</p>
-<p class="body">I proposed reusing the functional-setting permission, and the team agreed. It is broader than strictly needed, but few people change this setting, so the risk is low and the model stays simple.</p>
-</div>
-
-
-</article>
-<article class="dec">
-<h3 class="d-m rv">Name things for what they are</h3>
-<div class="prose rv">
-<p class="body">In a design session we noticed that the data field called a branch actually meant a country. The table and code were renamed before deploy, so the setting says what it does.</p>
-</div>
-
-
-</article>
 </div>
 </section>
 
@@ -179,10 +162,10 @@
 </section>
 
 <section class="wrap next" aria-label="Next case study">
-<a class="card c3" href="user-unification.html">
+<a class="card c2" href="oauth-integrations.html">
 <div class="ctext" style="padding-bottom:clamp(28px,4vw,56px)">
 <p class="clabel">Next case study</p>
-<p class="d-m" style="display:flex;align-items:center;gap:16px">One person, one card</p>
+<p class="d-m" style="display:flex;align-items:center;gap:16px">OAuth 2.0 for integrations</p>
 </div>
 </a>
 </section>

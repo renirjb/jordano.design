@@ -9,7 +9,6 @@ Plain HTML, CSS and a little JavaScript. No framework, no build step: open `inde
 | `index.html` | Home page: hero, selected work, experience, expertise, about, how I work, contact. |
 | `work/remote-support-access.html` | Case study 01, Remote support access by region. |
 | `work/oauth-integrations.html` | Case study 02, OAuth 2.0 for integrations. |
-| `work/user-unification.html` | Case study 03, One person, one card. |
 | `work/_template.html` | A blank case study. Copy it to start a new one. |
 | `about.html` | About page. |
 | `ai.html` | How I work with AI. |
