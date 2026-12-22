@@ -234,3 +234,20 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 .lightbox .lb-close{position:fixed;top:16px;right:16px;background:rgba(0,0,0,.55);color:#fff}
 .lightbox .lb-close:hover{background:rgba(255,255,255,.18)}
 @keyframes lb-in{from{opacity:0;transform:scale(.94)}}
+/* Photos on About: tilted cards that start as a pile and open on scroll (see main.js) */
+.photogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;list-style:none;margin:0;padding:12px 10px}
+@media (min-width:600px){.photogrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}}
+.photogrid li{position:relative;margin:0;aspect-ratio:3/4;border-radius:18px;background:var(--s2);box-shadow:0 10px 28px rgba(0,0,0,.28);rotate:var(--tilt,0deg);transition:translate 900ms var(--ease-decelerate),rotate 900ms var(--ease-decelerate),scale 300ms var(--ease-standard)}
+.photogrid li:nth-child(1){--tilt:-3deg;--pile:-9deg}
+.photogrid li:nth-child(2){--tilt:2deg;--pile:6deg}
+.photogrid li:nth-child(3){--tilt:-1.5deg;--pile:-4deg}
+.photogrid li:nth-child(4){--tilt:2.5deg;--pile:10deg}
+.photogrid li:nth-child(5){--tilt:-2.5deg;--pile:-6deg}
+.photogrid li:nth-child(6){--tilt:3deg;--pile:2deg}
+.photogrid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;cursor:zoom-in}
+.photogrid.piled li{translate:var(--dx,0) var(--dy,0);rotate:var(--pile,0deg)}
+.photogrid.piled img{pointer-events:none}
+.photogrid.opening li{transition-delay:calc(var(--n,0)*90ms)}
+.photogrid:not(.piled):not(.opening) li:hover,.photogrid:not(.piled) li:focus-within{rotate:0deg;scale:1.05;z-index:2;transition-duration:300ms}
+.photogrid img:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.photogrid li{transition:none}}

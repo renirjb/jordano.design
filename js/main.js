@@ -91,8 +91,9 @@
     });
   }
 
-  // Click to enlarge: every screenshot in a case study opens full size in a dialog.
-  var zoomImgs = document.querySelectorAll('.fig img');
+  // Click to enlarge: case study screenshots and the About photos open full size in a dialog.
+  // An image with data-full opens that larger file instead of the one on the page.
+  var zoomImgs = document.querySelectorAll('.fig img, .photogrid img');
   if (zoomImgs.length && window.HTMLDialogElement) {
     var lb = document.createElement('dialog');
     lb.className = 'lightbox';
@@ -104,7 +105,7 @@
     lb.querySelector('.lb-close').addEventListener('click', function () { lb.close(); });
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbImg) lb.close(); });
     function openImg(img) {
-      lbImg.src = img.currentSrc || img.src;
+      lbImg.src = img.getAttribute('data-full') || img.currentSrc || img.src;
       lbImg.alt = img.alt;
       var cap = img.closest('figure') && img.closest('figure').querySelector('figcaption');
       lbCap.textContent = cap ? cap.textContent : '';
@@ -121,6 +122,35 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openImg(img); }
       });
     });
+  }
+
+  // About photos: pile the cards like a deck, then deal them out when the section
+  // scrolls into view. Skipped for reduced motion; without JS they are simply laid out.
+  var deck = document.querySelector('[data-deck]');
+  if (deck && !reduce && 'IntersectionObserver' in window) {
+    var cards = Array.prototype.slice.call(deck.children);
+    var pile = function () {
+      var cx = deck.offsetLeft + deck.offsetWidth / 2, cy = deck.offsetTop + deck.offsetHeight / 2;
+      cards.forEach(function (li, i) {
+        li.style.setProperty('--dx', (cx - li.offsetLeft - li.offsetWidth / 2) + 'px');
+        li.style.setProperty('--dy', (cy - li.offsetTop - li.offsetHeight / 2) + 'px');
+        li.style.setProperty('--n', cards.length - 1 - i); // top card leaves first
+      });
+    };
+    deck.classList.add('piled');
+    pile();
+    window.addEventListener('resize', pile);
+    var deckObserver = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      deckObserver.disconnect();
+      window.removeEventListener('resize', pile);
+      setTimeout(function () {
+        deck.classList.add('opening');
+        deck.classList.remove('piled');
+        setTimeout(function () { deck.classList.remove('opening'); }, 1500);
+      }, 350); // a short beat so the pile is seen first
+    }, { threshold: 0.45 });
+    deckObserver.observe(deck);
   }
 
   // Chapter navigation: mark the chapter being read.
