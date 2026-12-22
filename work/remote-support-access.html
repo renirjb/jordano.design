@@ -61,7 +61,7 @@
 <p class="body muted">I mapped the remote support workflow and where access control lived in the architecture, designed the access models, co-facilitated reviews with security, compliance and engineering, and helped write the behaviour specs.</p>
 </div>
 <dl class="glance">
-<div><dt>My role</dt><dd>Senior Product Designer, Identity and Access Management team. Owner of the design spec.</dd></div>
+<div><dt>My role</dt><dd>Product Designer, Identity and Access Management team. Owner of the design spec.</dd></div>
 <div><dt>Team</dt><dd>A core team of eight: a product manager, me as designer, a domain architect and five engineers</dd></div>
 <div><dt>Timeline</dt><dd>Design from March to May 2023. Shipped in November 2023.</dd></div>
 <div><dt>Result</dt><dd>Shipped. Customers choose the allowed regions, and new customers are limited to their own region by default. At the end-of-Q4 2025 review, about 700 customer environments restricted access by region, most of them European.</dd></div>
@@ -87,10 +87,6 @@
 <p class="body">For customers under data residency rules, GDPR first among them, that was a compliance gap. It grew as TOPdesk expanded its international support teams.</p>
 <p class="body">We knew from two directions: customers asked for it, and legal and compliance pushed for it inside the company.</p>
 </div>
-<div class="figs rv">
-<figure class="fig"><p class="vlabel">Before</p><img src="../img/remote-support-access/before-branches-dialog.webp" alt="The old Login Settings page. A dialog titled Add branches to remote support, with a search field and an empty list." width="1600" height="900" loading="lazy"><figcaption>Access was managed through a list of branches in a dialog. [CHECK: old product or first redesign?]</figcaption></figure>
-<figure class="fig"><p class="vlabel">Before</p><img src="../img/remote-support-access/before-country-dropdown.webp" alt="The old Login Settings page. Remote support sits between password and LDAP settings, with a dropdown of countries under Allow for specific branches." width="1600" height="900" loading="lazy"><figcaption>Remote support shared one crowded page with login and password settings.</figcaption></figure>
-</div>
 </div>
 </section>
 
@@ -108,6 +104,10 @@
 <div><dt>Team</dt><dd>A product manager, me, a domain architect and five engineers. We worked with IAM architects, security specialists, compliance and support operations.</dd></div>
 <div><dt>My role</dt><dd>I mapped the remote support workflow and where access control lived in the architecture, designed the access models, co-facilitated reviews with security, compliance and engineering, and helped write the behaviour specs.</dd></div>
 </dl>
+</div>
+<div class="figs rv">
+<figure class="fig"><p class="vlabel">Ideation · Old monolith style</p><img src="../img/remote-support-access/before-branches-dialog.webp" alt="An early design in the old monolith's Login Settings page. A dialog titled Add branches to remote support, with a search field and an empty list." width="1600" height="900" loading="lazy"><figcaption>An early idea: add the allowed branches to a list, in a dialog.</figcaption></figure>
+<figure class="fig"><p class="vlabel">Ideation · Old monolith style</p><img src="../img/remote-support-access/before-country-dropdown.webp" alt="An early design in the old monolith's Login Settings page. Remote support sits between password and LDAP settings, with a dropdown of countries under Allow for specific branches." width="1600" height="900" loading="lazy"><figcaption>An early idea: pick countries from a dropdown, next to the login and password settings.</figcaption></figure>
 </div>
 </div>
 </section>
@@ -134,6 +134,14 @@
 </div>
 <div class="callout rv"><p class="body"><b>What it led to:</b> a list of allowed countries and regions, plus an optional end date. [NEEDS: why the rejected concepts failed]</p></div>
 <div class="figs rv"><figure class="fig"><p class="vlabel">Concept · Toggles</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: screen]</div><figcaption>Simple, but [NEEDS: what it could not do].</figcaption></figure><figure class="fig"><p class="vlabel">Concept · Rules</p><div class="ph" role="img" aria-label="Placeholder for a screen" style="aspect-ratio:4 / 3">[NEEDS: screen]</div><figcaption>Powerful, but [NEEDS: why too complex].</figcaption></figure><figure class="fig"><p class="vlabel">Chosen · Regions</p><img src="../img/remote-support-access/final-settings.webp" alt="Remote Access for TOPdesk Support settings. General panel with Allow access and an optional end date. Regions panel with a list of regions and the countries each one covers." width="2400" height="1393" loading="lazy"><figcaption>Pick the countries you trust.</figcaption></figure></div>
+</article>
+<article class="dec">
+<h3 class="d-m rv">Scenarios for the details, written with our tester</h3>
+<div class="prose rv">
+<p class="body">Picking countries by hand sounds simple, but it raises small questions. What happens to your selection if you switch to a region and back? What if you select nothing?</p>
+<p class="body">I worked with our tester to write one user story and a set of scenarios for manual selection. They describe what the screen should do in each case. For example, it remembers your countries while you explore other regions, and you can't save an empty selection.</p>
+</div>
+<figure class="fig hero-fig rv"><p class="vlabel">Working document · User story and scenarios</p><img src="../img/remote-support-access/test-scenarios.webp" alt="A user story card about selecting the countries Supporters can access from, followed by six scenario cards in Given, When, Then form. They cover showing all branches unchecked, remembering a selection before saving, forgetting it after saving another region, showing how many branches are selected, keeping Save inactive when nothing is selected, and not affecting the predefined regions." width="2400" height="1232" loading="lazy"><figcaption>Each card is one situation, written as Given, When, Then.</figcaption></figure>
 </article>
 <article class="dec">
 <h3 class="d-m rv">Reuse an existing permission, and accept a small risk</h3>
