@@ -15,7 +15,7 @@
   --bg:#0f1114; --fg:#ecedf1; --muted:#a4a8b1;
   --s1:#16191e; --s2:#1d2127; --line:#2a2e35; --outline:#6e737d;
   --hl:#88c2d2;                       /* accent: the blue behind the About portrait */
-  --primary:#ad2f34; --secondary:#a200bb; --tertiary:#01613f;
+  --case-cobalt:#2a45c4; --case-raspberry:#b02a5b; --case-green:#01613f; --case-rust:#b8431a;  /* case study cards and headers, white text */
   --ease-standard:cubic-bezier(.2,0,0,1);
   --ease-decelerate:cubic-bezier(.05,.7,.1,1);   /* Material 3 emphasized decelerate: entering */
   --ease-accelerate:cubic-bezier(.3,0,.8,.15);   /* Material 3 emphasized accelerate: exiting */
@@ -116,7 +116,8 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
   transition:transform 300ms var(--ease-standard),box-shadow 300ms var(--ease-standard)}
 .card:hover{color:#fff;transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.28)}
 .card:focus-visible{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.28);outline:3px solid var(--fg);outline-offset:4px;border-radius:28px}
-.c1{background:var(--primary)}.c2{background:var(--secondary)}.c3{background:var(--tertiary)}
+/* Case colours, in order of use: c2 cobalt (OAuth), c1 raspberry (Remote support access), c3 green, c4 rust */
+.c1{background:var(--case-raspberry)}.c2{background:var(--case-cobalt)}.c3{background:var(--case-green)}.c4{background:var(--case-rust)}
 /* Dotted texture, fading towards the edges */
 .card::before,.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background-image:radial-gradient(rgba(255,255,255,.24) 1px,transparent 1.6px);background-size:18px 18px;

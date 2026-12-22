@@ -38,7 +38,7 @@ In the stacked screens on a card or case study header, put the image inside the 
 
 **Add a case study.**
 1. Copy `work/_template.html` to `work/your-project.html`.
-2. Replace the `[NEEDS: ...]` text. Pick a colour class for the header band: `c1` red, `c2` magenta, `c3` green.
+2. Replace the `[NEEDS: ...]` text. Pick a colour class for the header band: `c1` raspberry, `c2` cobalt, `c3` green, `c4` rust. Use each one once.
 3. Add a card on `index.html` inside `<div class="cards">`, copying one of the existing `<a class="card ...">` blocks.
 4. Update the "Next case study" link at the bottom of the previous case study.
 
