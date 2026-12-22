@@ -10,3 +10,4 @@ Pictures for case study 01. See ../README.md for sizes and naming.
 | before-branches-dialog.webp | Old setting: empty "Add branches to remote support" dialog | 1600 px |
 | before-country-dropdown.webp | Old setting: country dropdown | 1600 px |
 | test-scenarios.webp | User story and scenarios for manual selection, written with the tester | 2400 px |
+| concept-toggles.webp | Figma concept with toggles only, no choice of regions | 2400 px |
