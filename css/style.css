@@ -251,5 +251,23 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 .photogrid:not(.piled):not(.opening) li:hover,.photogrid:not(.piled) li:focus-within{rotate:0deg;scale:1.05;z-index:2;transition-duration:300ms}
 .photogrid img:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.photogrid li{transition:none}}
+/* Timeline on About: a bead rides down the line as you scroll and lights up each point (see main.js) */
+@media screen{
+.tl.live::before{background:linear-gradient(var(--hl),var(--hl)) 0 0/100% var(--tip,0px) no-repeat,var(--line)}
+.tl.live::after{content:"";position:absolute;left:2px;top:4.5px;width:7px;height:7px;border-radius:50%;background:var(--hl);
+  transform:translateY(var(--tip,0px));transition:opacity 300ms var(--ease-standard)}
+.tl.live.done::after{opacity:0}
+.tl.live li::before{transform:scale(.5);transition:background-color 300ms var(--ease-standard),border-color 300ms var(--ease-standard)}
+.tl.live li:not(.on) > p{opacity:0}
+.tl.live li.on::before{transform:none;background:var(--hl);border-color:var(--hl);animation:tl-pop 700ms var(--ease-decelerate) both}
+.tl.live li.on > p{animation:tl-in 600ms var(--ease-decelerate) both}
+.tl.live li.on > .eyebrow{animation:tl-year 900ms var(--ease-decelerate) both}
+.tl.live li.on > p:nth-child(2){animation-delay:120ms}
+.tl.live li.on > p:nth-child(3){animation-delay:200ms}
+.tl.live li.on > p:nth-child(4){animation-delay:280ms}
+}
+@keyframes tl-pop{0%{transform:scale(.5);box-shadow:0 0 0 0 var(--hl)}40%{transform:scale(1.5)}100%{transform:none;box-shadow:0 0 0 16px transparent}}
+@keyframes tl-in{from{opacity:0;transform:translateX(-24px)}}
+@keyframes tl-year{from{color:var(--hl);clip-path:inset(0 100% 0 0);transform:translateX(-24px)}60%{color:var(--hl)}to{clip-path:inset(0 0 0 0)}}
 /* A pair of tall screens, such as dialogs: kept narrower so each fits on screen */
 .pair-tall{max-width:880px;margin-bottom:32px}

@@ -153,6 +153,49 @@
     deckObserver.observe(deck);
   }
 
+  // About timeline: the line follows the scroll and each point appears as the line
+  // reaches it. Its speed is capped, so points still arrive one by one on a fast scroll.
+  var timeline = document.querySelector('[data-timeline]');
+  if (timeline && !reduce) {
+    var points = Array.prototype.slice.call(timeline.children);
+    var tip = 0, lastTime = 0, ticking = false;
+    var trackLength = function () { return timeline.offsetHeight - 16; };
+    var tipTarget = function () {
+      var len = trackLength();
+      if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) return len;
+      return Math.max(0, Math.min(len, window.innerHeight * 0.72 - timeline.getBoundingClientRect().top - 8));
+    };
+    var stepLine = function (now) {
+      var dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      var gap = tipTarget() - tip;
+      if (gap > 0) tip += gap < 0.5 ? gap : Math.min(gap, Math.max(gap * dt * 7, 0.3), 420 * dt);
+      timeline.style.setProperty('--tip', tip + 'px');
+      points.forEach(function (li) {
+        if (tip + 8 >= li.offsetTop + 11) li.classList.add('on');
+      });
+      if (tip >= trackLength() - 1) {
+        // Finished: let the line follow the list if the window is resized.
+        timeline.classList.add('done');
+        timeline.style.setProperty('--tip', '100%');
+        window.removeEventListener('scroll', wakeLine);
+        window.removeEventListener('resize', wakeLine);
+        return;
+      }
+      if (gap >= 0.5) requestAnimationFrame(stepLine); else ticking = false;
+    };
+    var wakeLine = function () {
+      if (ticking) return;
+      ticking = true;
+      lastTime = performance.now();
+      requestAnimationFrame(stepLine);
+    };
+    timeline.classList.add('live');
+    window.addEventListener('scroll', wakeLine, { passive: true });
+    window.addEventListener('resize', wakeLine);
+    wakeLine();
+  }
+
   // Chapter navigation: mark the chapter being read.
   var links = Array.prototype.slice.call(document.querySelectorAll('.chnav a'));
   if (links.length && 'IntersectionObserver' in window) {
