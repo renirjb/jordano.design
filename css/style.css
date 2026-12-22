@@ -251,3 +251,5 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 .photogrid:not(.piled):not(.opening) li:hover,.photogrid:not(.piled) li:focus-within{rotate:0deg;scale:1.05;z-index:2;transition-duration:300ms}
 .photogrid img:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.photogrid li{transition:none}}
+/* A pair of tall screens, such as dialogs: kept narrower so each fits on screen */
+.pair-tall{max-width:880px;margin-bottom:32px}
